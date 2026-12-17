@@ -1,0 +1,36 @@
+project:
+  name: Automation Network Guardian
+  npm: "25782028"
+  xyz: "028"
+
+network:
+  syslog_server: "10.0.137.95"
+
+devices:
+  routers:
+    - "R1-028"
+  switches:
+    - "CORE-028"
+    - "S1-028"
+    - "S2-028"
+    - "S3-028"
+    - "S4-028"
+    - "S5-028"
+
+golden_state:
+  hostname: true
+  syslog: true
+
+  router:
+    loopback_interface: "Loopback28"
+    loopback_ip: "10.28.28.1"
+    loopback_mask: "255.255.255.255"
+    loopback_description: "PROTECTED_BY_GUARDIAN_028"
+
+  switch:
+    vlan_id: 528
+    vlan_name: "GUARDIAN_028"
+
+guardian:
+  poll_interval: 15
+  max_heal_attempts: 3
